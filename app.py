@@ -18,6 +18,7 @@ from src.database.models import DatabaseManager
 from src.database.vector_store import VectorStoreManager
 from src.coordinator.coordinator import Coordinator
 from src.utils.config import settings
+from src.utils.init_db import init_database, init_vector_store
 
 
 @st.cache_resource
@@ -127,6 +128,13 @@ def initialize_session_state():
             st.session_state.messages = render_welcome_message()
             
             st.session_state.initialized = True
+            
+            # Check if database is empty (first run or deployment)
+            if st.session_state.db_manager.get_returns_count() == 0:
+                print("[STARTUP] Database empty. Running auto-initialization...")
+                init_database(silent=True)
+                init_vector_store()
+                print("[STARTUP] Auto-initialization complete.")
             
             total_time = (time.time() - total_start) * 1000
             print(f"[STARTUP] TOTAL initialization time: {total_time:.0f}ms")

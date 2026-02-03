@@ -21,9 +21,9 @@ class Settings(BaseSettings):
     gemini_api_key: str = os.getenv("GEMINI_API_KEY", "")
     
     # Paths
-    database_path: str = os.getenv("DATABASE_PATH", "./data/returns.db")
-    vector_store_path: str = os.getenv("VECTOR_STORE_PATH", "./data/vector_store")
-    data_csv_path: str = "./data/sample.csv"
+    database_path: str = os.getenv("DATABASE_PATH", "./Data/returns.db")
+    vector_store_path: str = os.getenv("VECTOR_STORE_PATH", "./Data/vector_store")
+    data_csv_path: str = "./Data/sample.csv"
     reports_path: str = "./reports"
     
     # LLM Configuration

@@ -22,7 +22,7 @@ import pandas as pd
 from datetime import datetime
 
 
-def init_database():
+def init_database(silent=False):
     """Initialize SQLite database and ingest CSV data"""
     print("[INFO] Initializing database...")
     
@@ -34,6 +34,10 @@ def init_database():
     existing_count = db_manager.get_returns_count()
     if existing_count > 0:
         print(f"[WARNING] Database already contains {existing_count} records")
+        if silent:
+            print("Silent mode: Skipping data ingestion for existing database.")
+            return
+            
         response = input("Do you want to re-ingest data? (yes/no): ")
         if response.lower() != 'yes':
             print("Skipping data ingestion.")

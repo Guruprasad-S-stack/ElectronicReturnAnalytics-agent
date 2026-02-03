@@ -59,7 +59,7 @@ class ReportAgent:
             self.known_categories = sorted([c[0] for c in categories if c[0]])
             
             # Get unique stores
-            stores = session.query(Return.store).distinct().all()
+            stores = session.query(Return.store_name).distinct().all()
             self.known_stores = sorted([s[0] for s in stores if s[0]])
             
             print(f"[REPORT_AGENT] Loaded schema: {len(self.known_products)} products, "
@@ -475,7 +475,7 @@ Output ONLY valid JSON (ALWAYS include start_date and end_date):
             
             # Apply store filter
             if params.get('store'):
-                query = query.filter(Return.store.like(f"%{params['store']}%"))
+                query = query.filter(Return.store_name.like(f"%{params['store']}%"))
             
             # Get results
             results = query.all()
